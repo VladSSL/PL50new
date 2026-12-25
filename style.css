@@ -25,7 +25,8 @@ nav [aria-current]:after,nav a:hover:after{transform:none}
 nav [aria-current],nav a:hover,.phone:hover,.play:hover,address a:hover,.external:hover,footer a:hover{color:#145cda}
 .menu{display:none}
 .machine{width:53%;margin:-1% -2% 0 -2.5%;mix-blend-mode:multiply}
-.hero{background:var(--paper);border-bottom:var(--line)}
+/* Keep the arrow visible where it crosses into the demo section. */
+.hero{background:var(--paper);border-bottom:var(--line);overflow-x:clip}
 .hero-inner{display:flex;align-items:center;position:relative;min-height:clamp(482px,40.5vw,665px);padding-bottom:1.4vw}
 .intro{width:51.5%;z-index:1}
 h1,h2,h3{line-height:1.12;letter-spacing:-.05em;font-weight:500}
@@ -388,8 +389,7 @@ html[data-theme="day"]{
 }
 [data-theme="day"] header{box-shadow:0 1px 0 #dce5ef}
 [data-theme="day"] :is(nav a[aria-current],nav a:hover,.play:hover,.phone:hover,address a:hover,summary:hover,footer a:hover){color:var(--blue)}
-[data-theme="day"] .hero{background:linear-gradient(110deg,#f6faff 0%,#fff 55%,#f0f6fc);overflow:clip;overflow-clip-margin:36px}
-[data-theme="day"] .hero{isolation:isolate}
+[data-theme="day"] .hero{background:linear-gradient(110deg,#f6faff 0%,#fff 55%,#f0f6fc);isolation:isolate}
 [data-theme="day"] .machine img{filter:brightness(1.015)}
 [data-theme="day"] :is(h1,.lead) span:after{display:none}
 [data-theme="day"] .btn{border:1.7px solid #0958ac;background:linear-gradient(122deg,#096cc9,#074eaa);color:white;font-weight:650;border-radius:9px;box-shadow:0 5px 18px #0e56b221}
@@ -425,7 +425,7 @@ html[data-theme="day"]{
 @media(max-width:960px){[data-theme="day"] nav{background:white}}
 .machine-studio{display:none}
 /* Both designs use the same hero geometry. Only the backdrop extends beyond the photo. */
-[data-theme="night"] .hero{background:#070b0f;overflow:clip visible;overflow-clip-margin:0}
+[data-theme="night"] .hero{background:#070b0f}
 [data-theme="night"] .hero .machine{isolation:isolate}
 [data-theme="night"] .machine .machine-studio{
   display:block;position:relative;z-index:-1;filter:none;
