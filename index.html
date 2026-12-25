@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru" data-theme="night">
+<html lang="ru" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111822">
+  <meta name="theme-color" content="#ffffff">
   <script>
     // Apply the saved theme before the first paint. Keep old preview links working.
     (function () {
@@ -12,7 +12,7 @@
       const requested = params.get('theme') || oldTheme;
       let saved;
       try { saved = localStorage.getItem('pl50-theme'); } catch {}
-      const theme = [requested, saved].find(value => value === 'day' || value === 'night') || 'night';
+      const theme = [requested, saved].find(value => value === 'day' || value === 'night') || 'day';
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'night' ? '#080e15' : '#ffffff';
     })();
@@ -21,7 +21,7 @@
   <meta name="description" content="Орбитальный станок S Power PL50 для ремонта осей грузовиков. Автоматическая наплавка, наружное точение и нарезка резьбы. Видео работы, характеристики и комплектация.">
   <link rel="icon" href="assets/icon.svg">
   
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=24acb07">
   <script defer src="app.js"></script>
 
 </head>
@@ -48,11 +48,11 @@
       </nav>
       <a href="tel:+73433125588" class="phone" aria-label="Позвонить по номеру +7 (343) 312-55-88"><svg class="icon"><use href="#phone"/></svg>+7 (343) 312-55-88</a>
       <div class="theme-switch" role="group" aria-label="Тема оформления">
-        <button type="button" data-mode="day" title="Дневная тема" aria-label="День" aria-pressed="false">
+        <button type="button" data-mode="day" title="Дневная тема" aria-label="День" aria-pressed="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1.5v2.6m0 15.8v2.6M1.5 12h2.6m15.8 0h2.6M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
           <span>День</span>
         </button>
-        <button type="button" data-mode="night" title="Ночная тема" aria-label="Ночь" aria-pressed="true">
+        <button type="button" data-mode="night" title="Ночная тема" aria-label="Ночь" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.2 9.2 0 0 1 9.9 3.1a9.15 9.15 0 1 0 11 11Z"/></svg>
           <span>Ночь</span>
         </button>
