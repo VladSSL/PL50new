@@ -24,10 +24,108 @@
   <link rel="stylesheet" href="style.css?v=294847152d">
   <script defer src="app.js?v=8de187e447"></script>
 
+<style>
+[data-page=PL50] .photo{width:100%;background:#fff}
+[data-page=PL50] .photo .circle{bottom:6px;right:6px;width:clamp(28px,2.35vw,38px);height:auto;aspect-ratio:1;font-size:clamp(14px,1.2vw,18px)}
+
+/* Одинаковая белая подложка и мягкие тени в карточке и при увеличении. */
+[data-page=PL50] #kit .photo img,
+[data-page=PL50] #zoomed img{
+  filter:url(#pl50-kit-shadow);
+}
+[data-page=PL50] #zoomed{
+  background:#fff;
+  color:#162b42;
+  border:0;
+  border-radius:18px;
+  padding:50px 18px 22px;
+  width:min(1080px,94vw);
+  max-height:95dvh;
+}
+[data-page=PL50] #zoomed .photo-caption{
+  margin:15px 0 0;
+  font-size:clamp(15px,1.45vw,19px);
+  line-height:1.4;
+  color:#344c63;
+  text-wrap:balance
+}
+[data-page=PL50] #zoomed .close{
+  color:#18456d;
+  border:1px solid #63809d55;
+  background:transparent;
+  top:10px;right:12px;
+  width:40px;height:40px
+}
+[data-page=PL50] #zoomed .close:is(:hover,:focus-visible){background:#126ac812;color:#0059a7}
+@media(max-width:760px){
+  [data-page=PL50] #zoomed{width:97vw;max-width:97vw;padding:52px 0 18px}
+  [data-page=PL50] .photo .circle{width:clamp(24px,7.2vw,32px);bottom:3px;right:3px}
+  [data-page=PL50] #zoomed .photo-caption{margin:12px 14px 0}
+}
+
+[data-page=PL50] #zoomed img{width:auto;max-width:100%;height:auto;margin-inline:auto;max-height:min(68dvh, calc(95dvh - 144px))}
+</style>
 </head>
 <body data-page="PL50">
   <a class="skip" href="#content">Перейти к содержанию</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <filter id="pl50-kit-shadow" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+    <!-- Preserve highlights of the light control cabinet, cap and parts boxes. -->
+    <feFlood x=".062" y=".031" width=".196" height=".186" flood-color="white" result="cabinet"/>
+    <feFlood x=".497" y=".811" width=".033" height=".068" flood-color="white" result="cap"/>
+    <feFlood x=".71" y=".802" width=".15" height=".132" flood-color="white" result="boxes"/>
+    <feFlood x=".86" y=".397" width=".126" height=".185" flood-color="white" result="tips"/>
+    <feFlood x=".096" y=".197" width=".081" height=".051" flood-color="white" result="panel"/>
+    <feFlood x=".169" y=".200" width=".051" height=".025" flood-color="white" result="knobs"/>
+    <feFlood x=".309" y=".048" width=".381" height=".215" flood-color="white" result="arm"/>
+    <feFlood x=".208" y=".398" width=".13" height=".134" flood-color="white" result="display"/>
+    <feFlood x=".027" y=".638" width=".045" height=".079" flood-color="white" result="gauge"/>
+    <feFlood x=".635" y=".485" width=".094" height=".146" flood-color="white" result="wrenches"/>
+    <feFlood x=".78" y=".678" width=".091" height=".089" flood-color="white" result="tool"/>
+    <feMerge>
+      <feMergeNode in="panel"/><feMergeNode in="knobs"/><feMergeNode in="arm"/>
+      <feMergeNode in="display"/><feMergeNode in="gauge"/><feMergeNode in="wrenches"/><feMergeNode in="tool"/>
+      <feMergeNode in="cabinet"/><feMergeNode in="cap"/><feMergeNode in="boxes"/><feMergeNode in="tips"/>
+    </feMerge>
+    <feGaussianBlur stdDeviation=".0038 .00594" result="protected"/>
+    <feComponentTransfer in="protected" result="protected">
+      <feFuncA type="linear" slope=".94"/>
+    </feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" values="
+      0 0 0 0 1
+      0 0 0 0 1
+      0 0 0 0 1
+      1.15 2.25 2.1 -3.21 0"/>
+    <feComposite in2="protected" operator="out"/>
+    <feComposite in2="SourceGraphic" operator="atop" result="clean"/>
+    <feColorMatrix in="clean" result="parts" values="
+      0 0 0 0 0.055
+      0 0 0 0 0.105
+      0 0 0 0 0.165
+      -0.85 -2.86 -0.29 3.92 0"/>
+    <feGaussianBlur in="parts" stdDeviation=".0042 .00656"/>
+    <feOffset dx=".0007" dy=".0067"/>
+    <feComposite in2="parts" operator="out"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".19"/></feComponentTransfer>
+    <feComposite in2="clean" operator="atop" result="original"/>
+    <!-- Move the machine in the layout by 34/969 of the photo height.
+         Define overlapping safe margins in the white space around it. -->
+    <feFlood x=".317" y=".193" width=".075" height=".207" flood-color="white" result="endZone"/>
+    <feFlood x=".379" y=".175" width=".092" height=".216" flood-color="white" result="barZone"/>
+    <feFlood x=".451" y=".066" width=".255" height=".366" flood-color="white" result="bodyZone"/>
+    <feMerge>
+      <feMergeNode in="endZone"/><feMergeNode in="barZone"/><feMergeNode in="bodyZone"/>
+    </feMerge>
+    <feGaussianBlur stdDeviation=".0026 .004" result="machineZone"/>
+    <feComposite in="original" in2="machineZone" operator="in"/>
+    <feOffset dy=".03509" result="lowered"/>
+    <feComposite in="machineZone" in2="original" operator="over"/>
+    <feBlend in="lowered" mode="darken" result="layout"/>
+
+  </filter>
+</defs>
+
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="pause" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><path d="M11 9v10m6-10v10" stroke-width="3"/></symbol>
     <symbol id="restart" viewBox="0 0 28 28"><path d="M5 11a10 10 0 1 1 0 7M4 4v8h8"/></symbol>
