@@ -11,21 +11,22 @@
       const oldTheme = { '5':'night', '6':'day' }[params.get('design')];
       const requested = params.get('theme') || oldTheme;
       let saved;
-      try { saved = localStorage.getItem('pl50-theme'); } catch {}
+      try { saved = localStorage.getItem('spower-theme') || localStorage.getItem('pl50-theme'); } catch {}
       const theme = [requested, saved].find(value => value === 'day' || value === 'night') || 'day';
       document.documentElement.dataset.theme = theme;
       document.querySelector('meta[name="theme-color"]').content = theme === 'night' ? '#080e15' : '#ffffff';
     })();
   </script>
-  <title>S Power PL50 - станок для ремонта осей грузовых автомобилей | НПК Механик</title>
-  <meta name="description" content="Орбитальный станок S Power PL50 для ремонта осей грузовиков. Автоматическая наплавка, наружное точение и нарезка резьбы. Видео работы, характеристики и комплектация.">
+  <title>S Power S50 - станок для расточки и наплавки соосных отверстий | НПК Механик</title>
+  <meta name="description" content="Мобильный станок S Power S50 для восстановления проушин и посадочных мест. Расточка 35–270 мм, наплавка 40–270 мм. Борштанги Ø35 и Ø50 в комплекте. Посмотрите станок в работе.">
   <link rel="icon" href="assets/icon.svg?v=4db9ed5cc6">
   
-  <link rel="stylesheet" href="style.css?v=e0a31daa53">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=e231401e79">
+  <script defer src="app.js?v=8de187e447"></script>
 
 </head>
-<body>
+<body data-page="S50">
+  <a class="skip" href="#content">Перейти к содержанию</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="pause" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><path d="M11 9v10m6-10v10" stroke-width="3"/></symbol>
@@ -38,14 +39,10 @@
   </svg>
   <header>
     <div class="bar">
-      <a href="#about" class="brand" aria-label="НПК Механик, на главную"><img src="assets/mechanic.svg?v=400fce4626" width="236" height="35" alt="Механик"></a>
-      <nav id="navigation" aria-label="Разделы страницы">
-        <a href="#about" aria-current="location">О станке</a>
-        <a href="#features">Возможности</a>
-        <a href="#specs">Характеристики</a>
-        <a href="#kit">Комплектация</a>
-        <a href="#contacts">Контакты</a>
-      </nav>
+      <a href="index.html" class="brand" aria-label="НПК Механик, на главную"><img src="assets/mechanic.svg?v=400fce4626" width="236" height="35" alt="Механик"></a>
+      <nav id="navigation" aria-label="Навигация по сайту"><div class="selected"><a href="#about" aria-current="page">S50</a><button class="sub-toggle" aria-label="Разделы страницы S50" aria-controls="sections" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m3 5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="sections" class="subnav" hidden><a href="#about">О станке</a><a href="#demo">Как работает S50</a><a href="#features">Возможности</a><a href="#specs">Характеристики</a><a href="#kit">Комплектация</a><a href="#review">Видеообзор S50</a></div></div>
+<a href="pl50.html">PL50</a>
+<a href="#contacts">Контакты</a></nav>
       <a href="tel:+73433125588" class="phone" aria-label="Позвонить по номеру +7 (343) 312-55-88"><svg class="icon"><use href="#phone"/></svg>+7 (343) 312-55-88</a>
       <div class="theme-switch" role="group" aria-label="Тема оформления">
         <button type="button" data-mode="day" title="Дневная тема" aria-label="День" aria-pressed="true">
@@ -59,110 +56,130 @@
       </div>
       <button class="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
     </div>
+  <div class="quick" role="navigation" aria-label="Модели станков"><a href="#about" aria-current="page">S50</a><a href="pl50.html">PL50</a></div>
   </header>
-  <main>
+  <main id="content">
     <section class="hero" id="about">
       <div class="wrap hero-inner">
         <div class="intro">
-          <div class="operations"><span>Наплавка</span><i></i><span>Точение</span><i></i><span>Нарезка резьбы</span></div>
-          <h1>S Power <span>PL50</span></h1>
-          <p class="axle-intro">Станок для восстановления<br>осей грузовых автомобилей</p>
+          <div class="operations"><span>Расточка</span><i></i><span>Наплавка</span></div>
+          <h1>S Power <span>S50</span></h1>
+          <p class="axle-intro">Станок для восстановления<br>соосных отверстий</p>
         </div>
-        <div class="machine visual">
-              <button type="button" class="enlarge-machine" aria-label="Увеличить изображение станка PL50"></button>
-              <img fetchpriority="high" src="assets/pl50.webp" width="1536" height="1024" alt="Визуализация орбитального токарно-наплавочного станка S Power PL50">
-              <img class="machine-studio" src="assets/pl50-studio.jpg" width="1536" height="1024" alt="Станок S Power PL50 с резцом на тёмном фоне цеха">
-              <span class="studio-edge" aria-hidden="true"></span>
-            </div>
+        <div class="machine visual s50-hero">
+          <button type="button" class="enlarge-machine" aria-label="Увеличить фотографию станка S Power S50"></button>
+          <img fetchpriority="high" src="assets/s50-bar.webp" width="2050" height="1543" alt="S Power S50 с горизонтальной борштангой, приводом и двумя опорами">
+          <img class="machine-studio" src="assets/s50-bar-night.webp" width="1536" height="1024" alt="S Power S50 с борштангой и двумя опорами на столе в цехе">
+          <span class="studio-edge" aria-hidden="true"></span>
+        </div>
         <div class="purchase"><div class="actions">
                 <a class="btn primary" href="tel:+73433125588"><svg class="icon"><use href="#phone"/></svg>Позвонить</a>
-                <button class="play" data-video="overview"><svg class="icon"><use href="#play"/></svg>Смотреть видео</button>
+                <button class="play" data-animate="0"><svg class="icon"><use href="#play"/></svg><span class="animate-label">Смотреть анимацию</span><span class="compact-label">Как работает</span></button>
               </div></div>
       </div>
       <div class="facts">
         <div class="wrap">
           <dl aria-label="Основные характеристики">
             <div>
-              <dt><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15.5"/><path d="M4 40 40 4M10 27.5V34h6.5M34 16.5V10h-6.5"/></svg>Диаметр точения</dt>
-              <dd>50-230 <span>мм</span></dd>
+              <dt><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="15.5"/><path d="M4 40 40 4M10 27.5V34h6.5M34 16.5V10h-6.5"/></svg>Диаметр расточки</dt>
+              <dd>35–270 <span>мм</span></dd>
             </div>
             <div>
-              <dt><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 8v28M41 8v28M7 22h30M14 15l-7 7 7 7M30 15l7 7-7 7"/></svg>Длина обработки</dt>
-              <dd><span>до</span> 280 <span>мм</span></dd>
+              <dt><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M38 15a17 17 0 1 0 1 10M33 20a11 11 0 1 0-7 12M30 15l-6 6m8-17-6 6 8 8 7-7M20 15v-4m-6 8-3-2m3 8-3 2"/></svg>Диаметр наплавки</dt>
+              <dd>40–270 <span>мм</span></dd>
             </div>
             <div>
               <dt><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M25 2 6 25h14l-2 17 20-24H23Z"/></svg>Мощность<span> двигателя</span></dt>
-              <dd>1,8 <span>кВт</span></dd>
+              <dd>3,1 <span>кВт</span></dd>
             </div>
             <div>
               <dt><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2C26 6 33 8 38 9v9c0 11-6 19-16 24C12 37 6 29 6 18V9c6-1 12-3 16-7Z"/><path d="m14 21 5.2 5.2L30 15.5"/></svg>Гарантия</dt>
               <dd>24 <span>месяца</span></dd>
             </div>
           </dl>
-          <a class="circle next" href="#demo" aria-label="Как работает PL50" title="Как работает PL50"><svg class="icon"><use href="#down"/></svg></a>
+          <a class="circle next" href="#demo" aria-label="Как работает S50" title="Как работает S50"><svg class="icon"><use href="#down"/></svg></a>
         </div>
       </div>
     </section>
     <section id="demo" aria-labelledby="demo-title">
       <div class="wrap demo-grid">
         <div class="demo-caption">
-          <h2 id="demo-title">Как работает <span>PL50</span></h2>
-          <p><strong>Наплавка, точение и нарезание резьбы.</strong> Станок крепится к торцу неподвижной оси. Планка с резцом вращается вокруг неё и снимает слой металла. По такому же принципу происходит наплавка и нарезка резьбы.</p>
+          <h2 id="demo-title">Как работает <span>S50</span></h2>
+          <p><strong>Расточка двух проушин за одну установку.</strong> Борштангу проводят через оба отверстия. Между проушинами раздвигают центровочные конусы, снаружи фиксируют опоры. Затем конусы снимают и устанавливают привод. Борштанга вращается и перемещает резец вдоль общей оси.</p>
         </div>
         <div class="film">
-          <div class="installation previewing" role="group" aria-label="Установка станка и точение оси">
-            <video id="install" muted playsinline preload="none" poster="assets/macro.webp" width="1152" height="768" aria-label="Станок крепится к торцу оси грузовика. Планка с резцом вращается вокруг неподвижной оси. На обработанном участке появляется светлая полоса." src="assets/mount.mp4"></video>
-            <button type="button" class="film-start" aria-label="Смотреть анимацию установки и точения, 14 секунд">
+          <div class="installation previewing" role="group" aria-label="Установка, центровка и расточка">
+            <video id="install" muted playsinline preload="metadata" poster="assets/s50-mount.webp" width="1440" height="810" aria-label="Схема работы S50. Борштангу центрируют в проушинах, устанавливают привод. Резец вращается вместе с борштангой и растачивает отверстие." src="assets/s50.mp4"></video>
+            <button type="button" class="film-start" aria-label="Смотреть анимацию установки, центровки и расточки, 18 секунд">
               <span class="film-play"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 3.55a1 1 0 0 1 1.52-.85l10.18 6.45a1 1 0 0 1 0 1.7L6.52 17.3A1 1 0 0 1 5 16.45Z"/></svg></span>
-              <span>Смотреть анимацию</span><span class="duration">0:14</span>
+              <span>Смотреть анимацию</span><span class="duration">0:18</span>
             </button>
             <div class="transport">
               <button type="button" class="run" aria-label="Запустить анимацию"><svg class="icon"><use href="#play"/></svg></button>
-              <span class="phase">Совмещение</span>
-              <input aria-label="Ход установки и точения" type="range" min="0" max="336" step="1" value="0">
+              <span class="phase">Установка</span>
+              <input aria-label="Ход установки и расточки" type="range" min="0" max="432" step="1" value="0">
               <button type="button" class="expand" aria-label="Развернуть анимацию"><svg class="icon" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
             </div>
           </div>
         </div>
         <div class="chapters" role="group" aria-label="Перейти к фрагменту анимации">
-          <button type="button" data-frame="0" aria-controls="install"><span>0:00</span>Установка на ось<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.8 15 9 4.5 15.2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" fill="none"/></svg></button>
-          <button type="button" data-frame="120" aria-controls="install"><span>0:05</span>Точение шейки оси<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.8 15 9 4.5 15.2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" fill="none"/></svg></button>
-          <button type="button" data-frame="219" aria-controls="install"><span>0:09</span>Резец крупным планом<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.8 15 9 4.5 15.2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" fill="none"/></svg></button>
+          <button type="button" data-frame="0" aria-controls="install"><span>0:00</span>Установка борштанги<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.8 15 9 4.5 15.2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" fill="none"/></svg></button>
+          <button type="button" data-frame="48" aria-controls="install"><span>0:02</span>Центровка и крепление<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.8 15 9 4.5 15.2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" fill="none"/></svg></button>
+          <button type="button" data-frame="168" aria-controls="install"><span>0:07</span>Расточка отверстия<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4.5 2.8 15 9 4.5 15.2Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" fill="none"/></svg></button>
         </div>
       </div>
     </section>
     <section id="features" aria-labelledby="feat-title">
       <div class="dots lead">
-        <h2 id="feat-title">Три операции <span>в одном станке</span></h2>
+        <h2 id="feat-title">Расточка и наплавка <span>на одной оси</span></h2>
       </div>
+      <article class="stage boring">
+        <div class="wrap row">
+          <div class="copy">
+            <h3>Расточка</h3>
+            <p>Резец вращается вместе с борштангой и снимает металл с внутренней стенки отверстия. Вылет резца настраивают по цифровой линейке. Диаметр можно проверить, не снимая борштангу.</p>
+            <button type="button" class="play" data-video="bore" hidden><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Смотреть расточку</button>
+          </div>
+          <div class="drawing operation">
+            <span class="operation-art" style="--slice:12.4%;--outline:url(#s50-bore)">
+              <svg width="0" height="0" aria-hidden="true" focusable="false">
+                <defs><clipPath id="s50-bore" clipPathUnits="objectBoundingBox">
+                  <path clip-rule="evenodd" transform="scale(0.000685871056 0.001162551440) translate(0 -214.746053)" d="M368 392 L1049 275 Q1061 273 1074 273
+    C1175 273 1286 395 1286 591 C1286 618 1275 805 1129 843
+    L495 1009 Q476 1014 458 1014 C365 1014 272 905 236 781
+    L207 788 C181 794 156 760 156 717 Q156 675 182 668
+    L216 660 C216 510 276 408 368 392 Z
+    M1014 348 Q972 393 964 488 L1105 456 Q1074 390 1014 348 Z
+    M978 602 L1122 567 Q1126 672 1071 751 Q1012 712 978 602 Z"/>
+                </clipPath></defs>
+              </svg>
+              <img loading="lazy" decoding="async" src="assets/s50-operations.webp" width="1458" height="2592" alt="Резец на борштанге снимает стружку с внутренней поверхности отверстия в разрезе">
+            </span>
+            <button type="button" class="watch" data-video="bore" aria-label="Смотреть расточку на S50" hidden></button>
+          </div>
+        </div>
+      </article>
       <article class="stage welding">
         <div class="wrap row">
           <div class="copy">
             <h3>Наплавка</h3>
-            <p>PL50 автоматически наносит металл по окружности изношенной шейки оси. Новый слой даёт запас для точения под нужный диаметр.</p>
-            <button class="play" data-video="weld"><svg class="icon"><use href="#play"/></svg>Смотреть наплавку</button>
+            <p>Вместо борштанги устанавливают наплавочный вал Ø40&nbsp;мм. Горелка вращается вокруг той же оси и наносит металл на изношенную стенку отверстия. Можно восстановить всю окружность или отдельный сектор.</p>
+            <button type="button" class="play" data-video="weld" hidden><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Смотреть наплавку</button>
           </div>
-          <div class="drawing visual"><img loading="lazy" decoding="async" src="assets/weld.webp" width="1536" height="1024" alt="Наплавка металла по окружности оси"><img class="studio-img" loading="lazy" decoding="async" src="assets/weld-graphite.webp" width="1536" height="1024" alt="Наплавка металла по окружности оси"><span class="arc" aria-hidden="true"></span></div>
-        </div>
-      </article>
-      <article class="stage turning">
-        <div class="wrap row">
-          <div class="copy">
-            <h3>Точение</h3>
-            <p>Резец движется вокруг оси и снимает лишний металл. После наплавки он возвращает посадочной поверхности нужный диаметр.</p>
-            <button class="play" data-video="turn"><svg class="icon"><use href="#play"/></svg>Смотреть точение</button>
+          <div class="drawing operation">
+            <span class="operation-art" style="--slice:87.7%;--outline:url(#s50-weld)">
+              <svg width="0" height="0" aria-hidden="true" focusable="false">
+                <defs><clipPath id="s50-weld" clipPathUnits="objectBoundingBox">
+                  <path clip-rule="evenodd" transform="scale(0.000685871056 0.001162551440) translate(0 -1518.808779)" d="M305 1753 L1021 1583 Q1037 1579 1053 1579
+    C1169 1579 1282 1724 1282 1905 C1282 2033 1226 2130 1129 2156
+    L530 2316 Q499 2322 470 2322 C328 2322 214 2217 176 2068
+    C159 2072 153 2032 167 2029 C149 1851 234 1771 305 1753 Z"/>
+                </clipPath></defs>
+              </svg>
+              <img loading="lazy" decoding="async" src="assets/s50-operations.webp" width="1458" height="2592" alt="Горелка укладывает валики металла на внутреннюю стенку отверстия в разрезе">
+            </span>
+            <button type="button" class="watch" data-video="weld" aria-label="Смотреть наплавку на S50" hidden></button>
           </div>
-          <div class="drawing visual"><img loading="lazy" decoding="async" src="assets/turn.webp" width="1536" height="1024" alt="Обработка наружной поверхности резцом"><img class="studio-img" loading="lazy" decoding="async" src="assets/turn-graphite.webp" width="1536" height="1024" alt="Обработка наружной поверхности резцом"></div>
-        </div>
-      </article>
-      <article class="stage threading">
-        <div class="wrap row">
-          <div class="copy">
-            <h3>Нарезка резьбы</h3>
-            <p>На конце оси PL50 автоматически нарезает наружную резьбу под ступичную гайку. Для этой операции используется тот же станок.</p>
-            <button class="play" data-video="thread"><svg class="icon"><use href="#play"/></svg>Смотреть нарезку резьбы</button>
-          </div>
-          <div class="drawing visual"><img loading="lazy" decoding="async" src="assets/thread.webp" width="1536" height="1024" alt="Наружная резьба на конце оси"><img class="studio-img" loading="lazy" decoding="async" src="assets/thread.webp" width="1536" height="1024" alt="Наружная резьба на конце оси"></div>
         </div>
       </article>
     </section>
@@ -195,7 +212,7 @@
  <rect x="278" y="57" width="83" height="50" rx="4" fill="url(#case)" stroke="#14181d"/>
  <rect x="284" y="64" width="58" height="27" rx="1.5" fill="#cdd4c6" stroke="#111" stroke-width="2"/>
  <path d="M283 60H357" stroke="#9ba0a7"/>
- <text x="332" y="84" text-anchor="end" fill="#171c1f" stroke="none" font-family="monospace" font-size="20" font-weight="600">230</text>
+ <text x="332" y="84" text-anchor="end" fill="#171c1f" stroke="none" font-family="monospace" font-size="20" font-weight="600">270</text>
  <text x="333" y="72" font-size="4.3" fill="#222" stroke="none">mm</text>
  <circle cx="351" cy="72" r="4" fill="#337bcd"/><circle cx="351" cy="86" r="4" fill="#b55039"/>
  <rect x="285" y="95" width="13" height="5" rx="1" fill="#737e87"/><rect x="301" y="95" width="13" height="5" rx="1" fill="#737e87"/>
@@ -205,12 +222,16 @@
  </g></svg>
         </div>
         <dl class="spec-list">
-          <div><dt>Диаметр наружного точения</dt><dd>50-230 мм</dd></div>
-          <div><dt>Диаметр наружной наплавки</dt><dd>50-230 мм</dd></div>
-          <div><dt>Длина обработки</dt><dd>до 280 мм</dd></div>
-          <div><dt>Мощность главного двигателя</dt><dd>1,8 кВт</dd></div>
+          <div><dt>Диаметр расточки</dt><dd>35–270 мм</dd></div>
+          <div><dt>Диаметр наплавки</dt><dd>40–270 мм</dd></div>
+          <div><dt>Борштанги в комплекте</dt><dd>Ø35 × 1200 мм<br>Ø50 × 1600 мм</dd></div>
+          <div><dt>Мощность главного двигателя</dt><dd>3,1 кВт</dd></div>
+          <div><dt>Частота вращения борштанги</dt><dd>250 об/мин</dd></div>
+          <div><dt>Редуктор вращения</dt><dd>Червячный</dd></div>
+          <div><dt>Подача</dt><dd>Ручная<br>и автоматическая</dd></div>
+          <div><dt>Наплавка</dt><dd>Секторная<br>и цилиндрическая</dd></div>
           <div><dt>Напряжение сети</dt><dd>220 В</dd></div>
-          <div><dt>Масса основного агрегата</dt><dd>50 кг</dd></div>
+          <div><dt>Масса основного агрегата</dt><dd>32 кг</dd></div>
         </dl>
       </div>
     </section>
@@ -218,40 +239,53 @@
       <div class="wrap split">
         <div>
           <h2>Комплектация</h2>
-          <button class="photo" aria-label="Увеличить фотографию комплекта">
-            <img src="assets/kit.jpg" width="1515" height="969" alt="Фотография станка PL50, пульта управления, инструмента и расходных материалов" loading="lazy">
-            <span class="circle"><svg class="icon"><use href="#zoom"/></svg></span>
+          <button class="photo" data-view aria-label="Увеличить фото комплекта S50">
+            <img src="assets/s50-set-v2.webp" width="2752" height="1872" alt="Комплект S50 с двумя борштангами, пультом, опорами и инструментом" loading="lazy">
+            <span class="circle"><svg class="icon" aria-hidden="true"><use href="#zoom"/></svg></span>
           </button>
         </div>
         <div class="faq">
           <details open>
             <summary>Станок и управление</summary>
-            <p>Основной модуль «2 в 1», мотор и вал подачи, автоматический пульт управления.</p>
+            <p>Основной модуль совмещает расточку и наплавку. На пульте со встроенным электрошкафом есть отдельная панель для каждого режима.</p>
+          </details>
+          <details>
+            <summary>Борштанги и режущий инструмент</summary>
+            <p>В стандартный комплект входят борштанга Ø35 × 1200 мм с переходными втулками и борштанга Ø50 × 1600 мм с системой настройки резца. Вместе с ними поставляются расточной суппорт и режущий инструмент.</p>
+          </details>
+          <details>
+            <summary>Опоры и центровка</summary>
+            <p>Два основных суппорта с фланцевой посадкой, дополнительная опора, поджимной механизм и конусы для обеих борштанг. Для точной центровки предусмотрена система 50/150.</p>
           </details>
           <details>
             <summary>Оснастка для наплавки</summary>
-            <p>Наплавочный вал с евроразъёмом, переходная втулка, 10 газовых сопел, 20 токосъёмных наконечников, 2 газовых удлинителя, гусак и направляющий канал для проволоки.</p>
-          </details>
-          <details>
-            <summary>Режущий инструмент</summary>
-            <p>4 державки, 20 твердосплавных пластин, 2 приспособления для установки резца и расточная головка с микрометрической регулировкой вылета резца.</p>
+            <p>Разборный наплавочный вал Ø40 мм с евроразъёмом, три переходные втулки с 50 на 40 мм и комплект запасных частей для наплавки.</p>
           </details>
           <details>
             <summary>Измерение и монтаж</summary>
-            <p>Штангенциркуль, индикаторная головка с магнитной стойкой, комплект для центровки, 2 пластины противовеса, 4 шпильки и монтажные ключи.</p>
+            <p>Цифровая линейка для настройки вылета резца, штангенциркуль для измерения внутреннего диаметра и комплект ключей.</p>
           </details>
           <details>
             <summary>Дополнительное оборудование</summary>
-            <p>Отдельно можно заказать сварочный аппарат Weldsun MIG 250, стабилизатор напряжения 5 кВА, кабель-рукав, комплектующие для наплавочного вала и сменные пластины.</p>
+            <p>Отдельно можно подобрать торцовочную головку, оснастку для расточки в труднодоступных местах, сварочный полуавтомат и стабилизатор напряжения.</p>
           </details>
         </div>
+      </div>
+    </section>
+    <section id="review" aria-labelledby="review-title">
+      <div class="wrap review-inner">
+        <div>
+          <h2 id="review-title">Видеообзор <span>S50</span></h2>
+          <p>Специалист НПК «Механик» показывает станок вживую. В кадре можно рассмотреть привод, борштанги и пульт управления.</p>
+        </div>
+        <a class="play review-link" href="https://vkvideo.ru/video_ext.php?oid=-230350668&amp;id=456239017&amp;hd=2" target="_blank" rel="noopener noreferrer" aria-label="Видеообзор S50 в VK Видео, 17 минут 25 секунд, откроется в новой вкладке"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Смотреть в VK Видео <span>17:25</span><svg class="icon" aria-hidden="true"><use href="#diagonal"/></svg></a>
       </div>
     </section>
     <section id="contacts" class="block dots">
       <div class="wrap split">
         <div class="inquiry">
-          <h2>Узнать цену <span>на S Power <b>PL50</b></span></h2>
-          <p>Гарантия на станок - 24&nbsp;месяца.</p>
+          <h2>Узнать цену <span>на S Power <b>S50</b></span></h2>
+          <p>Работаем с компаниями и частными лицами. Можно оплатить станок по счёту или картой, а также оформить лизинг.</p>
           <div class="contact-actions">
             <a class="btn primary" href="tel:+73433125588"><svg class="icon" aria-hidden="true"><use href="#phone"/></svg>Позвонить</a>
             <a class="btn max-link" href="https://max.ru/u/f9LHodD0cOJTZKyeVaEHyMf8XFK5X-mmc80N6jUxWlflbF_QaCCxtfbMLfU" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23.5" fill="white"/><defs><linearGradient id="maxgradient" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#00baff"/><stop offset="0.48" stop-color="#2855ff"/><stop offset="1" stop-color="#9626e9"/></linearGradient></defs><path fill-rule="evenodd" clip-rule="evenodd" d="M24 0C37.2548 0 48 10.7452 48 24C48 37.2548 37.2548 48 24 48C10.7452 48 0 37.2548 0 24C0 10.7452 10.7452 0 24 0ZM24.2314 12.5C17.8663 12.5 12.4942 17.4255 12.4941 23.9727C12.4941 26.714 13.0015 28.6059 13.4482 30.3047C13.8233 31.6836 14.1543 32.9467 14.1543 34.4414C14.3143 36.4326 17.9823 35.2685 19.1406 33.7793C20.9718 35.1031 22.0251 35.4346 24.292 35.4346C30.5586 35.4011 35.6151 30.2999 35.5938 24.0332C35.5937 17.6682 30.602 12.5 24.2314 12.5ZM24.3857 18.1592V18.165C27.5981 18.349 30.0709 21.0719 29.9453 24.2871C29.7296 27.4955 26.9854 29.9406 23.7734 29.7861C22.768 29.7055 21.8016 29.3614 20.9717 28.7881C20.4699 29.2899 19.6648 29.9402 19.3447 29.8633C18.6774 29.6868 17.8938 26.2951 18.335 23.5098C18.87 20.1452 21.2859 17.9993 24.3857 18.1592Z" fill="url(#maxgradient)"/></svg>Написать в MAX</a>
@@ -260,26 +294,39 @@
         <address>
           <strong>НПК «Механик»</strong>
           <a href="tel:+73433125588">+7 (343) 312-55-88</a>
-          <a href="mailto:spower@maspel.ru?subject=%D0%A3%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BD%D0%B0%20S%20Power%20PL50">spower@maspel.ru</a>
+          <a href="mailto:spower@maspel.ru?subject=%D0%A3%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%86%D0%B5%D0%BD%D1%83%20%D0%BD%D0%B0%20S%20Power%20S50">spower@maspel.ru</a>
+          <a href="mailto:info@s-power.ru">info@s-power.ru</a>
           <span>Екатеринбург, ул. 10-я Самородная, строение&nbsp;8</span>
         </address>
       </div>
     </section>
   </main>
   <footer>
-    <div class="wrap"><span>© НПК «Механик» <span class="notice">Не является публичной офертой</span></span><a href="#about">Наверх <svg class="icon"><use href="#down"/></svg></a></div>
+    <div class="wrap extra">
+      <a href="index.html">S Power S50</a><a href="pl50.html">S Power PL50</a>
+      <a href="https://telegram.me/s_power_ru" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://www.youtube.com/channel/UCN9trWr0ak4HvIoo1I5RC7Q" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://vk.com/mrnkrf" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+    </div>
+    <div class="wrap docs">
+      <a href="https://docs.google.com/document/d/1TdzEUIASRwDSDXE-PZut56Ha5lNWptZU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+      <a href="https://docs.google.com/document/d/1JuE3ZiOad1RzbxKdihBw9FBo3N6lg3HR/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Пользовательское соглашение</a>
+      <a href="https://docs.google.com/document/d/1X-T7d1KdqSj5OsJ7vQXbVk7SYRGImvnT/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных</a>
+    </div>
+    <div class="wrap"><span>© ООО «НПК Механик» <span class="notice">Не является публичной офертой</span></span><a href="#about">Наверх <svg class="icon"><use href="#down"/></svg></a></div>
   </footer>
   <dialog id="video" aria-labelledby="video-title">
     <button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
-    <h2 id="video-title">PL50 в работе</h2>
+    <h2 id="video-title">S50 в работе</h2>
     <div class="screen"></div>
     <a class="external" target="_blank" rel="noopener noreferrer">Открыть на Kinescope <svg class="icon"><use href="#diagonal"/></svg></a>
   </dialog>
-  <dialog id="zoomed" aria-label="Фотография комплектации">
+  <dialog id="zoomed" aria-label="Просмотр фотографии">
     <button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
-    <img src="assets/kit.jpg" alt="Полный комплект поставки S Power PL50" loading="lazy">
+    <img alt="">
+    <p class="photo-caption"></p>
   </dialog>
-  <dialog id="mount-large" aria-label="Станок S Power PL50">
+  <dialog id="mount-large" aria-label="Станок S Power S50">
     <button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
     <div class="large-stage"></div>
   </dialog>
