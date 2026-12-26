@@ -21,13 +21,29 @@
   <meta name="description" content="Мобильный станок S Power S50 для восстановления проушин и посадочных мест. Расточка 35–270 мм, наплавка 40–270 мм. Борштанги Ø35 и Ø50 в комплекте. Посмотрите станок в работе.">
   <link rel="icon" href="assets/icon.svg?v=4db9ed5cc6">
   
-  <link rel="stylesheet" href="style.css?v=e231401e79">
+  <link rel="stylesheet" href="style.css?v=294847152d">
   <script defer src="app.js?v=8de187e447"></script>
 
 </head>
 <body data-page="S50">
   <a class="skip" href="#content">Перейти к содержанию</a>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <filter id="s50-kit-shadow" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" result="parts" values="
+          0 0 0 0 0.055
+          0 0 0 0 0.105
+          0 0 0 0 0.165
+          -0.85 -2.86 -0.29 3.92 0"/>
+        <feGaussianBlur in="parts" stdDeviation=".0042 .0062"/>
+        <feOffset dx=".0007" dy=".0064"/>
+        <feComposite in2="parts" operator="out"/>
+        <feComponentTransfer>
+          <feFuncA type="linear" slope=".19"/>
+        </feComponentTransfer>
+        <feComposite in2="SourceGraphic" operator="atop"/>
+      </filter>
+    </defs>
     <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="pause" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12"/><path d="M11 9v10m6-10v10" stroke-width="3"/></symbol>
     <symbol id="restart" viewBox="0 0 28 28"><path d="M5 11a10 10 0 1 1 0 7M4 4v8h8"/></symbol>

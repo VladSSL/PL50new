@@ -968,12 +968,39 @@ body[data-page=S50] .film .transport,body[data-page=S50] .installation .transpor
   #video .close{right:5px;top:4px;width:30px;height:30px}
 }
 
-/* На фотографии комплекта S50 пульт расположен у верхнего правого края. */
-[data-page=S50] #zoomed{padding-top:56px}
-[data-page=S50] #zoomed .close{top:6px;right:8px}
+/* Одинаковая белая подложка и мягкие тени в карточке и при увеличении. */
+[data-page=S50] #kit .photo img,
+[data-page=S50] #zoomed img{
+  filter:contrast(1.045) brightness(1.078) url(#s50-kit-shadow);
+}
+[data-page=S50] #zoomed{
+  background:#fff;
+  color:#162b42;
+  border:0;
+  border-radius:18px;
+  padding:50px 18px 22px;
+  width:min(1080px,94vw);
+  max-height:95dvh;
+}
+[data-page=S50] #zoomed img{max-height:calc(95dvh - 132px)}
+[data-page=S50] #zoomed .photo-caption{
+  margin:15px 0 0;
+  font-size:clamp(15px,1.45vw,19px);
+  line-height:1.4;
+  color:#344c63;
+  text-wrap:balance
+}
+[data-page=S50] #zoomed .close{
+  color:#18456d;
+  border:1px solid #63809d55;
+  background:transparent;
+  top:10px;right:12px;
+  width:40px;height:40px
+}
+[data-page=S50] #zoomed .close:is(:hover,:focus-visible){background:#126ac812;color:#0059a7}
 @media(max-width:760px){
- [data-page=S50] #zoomed{width:98vw;max-width:98vw;padding-inline:0}
- [data-page=S50] #zoomed .photo-caption{margin:14px 14px 0}
- [data-page=S50] #zoomed img{max-height:calc(92dvh - 160px)}
- [data-page=S50] .photo .circle{width:clamp(24px,7.2vw,32px);bottom:3px;right:3px}
+  [data-page=S50] #zoomed{width:97vw;max-width:97vw;padding:52px 0 18px}
+  [data-page=S50] #zoomed img{max-height:calc(95dvh - 154px)}
+  [data-page=S50] .photo .circle{width:clamp(24px,7.2vw,32px);bottom:3px;right:3px}
+  [data-page=S50] #zoomed .photo-caption{margin:12px 14px 0}
 }
